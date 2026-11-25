@@ -2,25 +2,81 @@
 
 Schema version 1. Name normalisation version 1.
 
+This is the contract between the publisher and whoever reads the dataset: what
+each file holds, how to check it, how to keep a copy current and when to refuse
+what you are served. Compatibility says what can change without a new version
+number and how a new number is announced. Consuming the dataset gives the steps,
+which the reference consumers in `examples/`, one in PHP and one in Python,
+follow.
+
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `latest.json` | The current version: `version`, `tag`, `previous_version`, `generated_at`, `checked_at`, `manifest_sha256`, `sources`, how fresh each list is (see Freshness), and `withdrawn`, every version the publisher has withdrawn (see Withdrawn versions). |
-| `versions.json` | Every version in order, oldest first, each with its delta's path, sha256 and counts. A withdrawn version keeps its entry, marked `"withdrawn": true`. |
-| `data/manifest.json` | For one version: per list, the source file it was built from (name, sha256, size, the publisher's "data as of" date), the code that built it (`parser`, see Parser versions), the number of entries (`entities`), how many of them are in force (`listed`: those without `delisted_on`), how many are of each `entity_type` (`entity_types`), how many records the source repeated and were merged into an entry, a reference differing from an earlier one only in case among them (`merged_duplicates`), the number of rejected records, the data files with their sha256, and `carried_forward_from` when the list was not rebuilt in this version. `files` maps every data and delta file to its sha256. `validation` gives the path, sha256 and size of the version's `data/validation.json`, and `acceptances` who accepted a list a check would have held back, and why (see Validation). `provenance` names the build that published the version (see Provenance). Older manifests lack `listed`, `entity_types` and `merged_duplicates`, and so does a list carried forward from one of them. Manifests published before `validation` and `acceptances` existed lack both, and those published before `provenance` existed lack it. |
+| `versions.json` | Every version in order, oldest first, each as `version`, `tag`, `previous_version`, `generated_at` and `delta` (as in the manifest). A withdrawn version keeps its entry, marked `"withdrawn": true`. Fetch it from `main`. |
+| `data/manifest.json` | For one version: `schema_version` and `normalization_version` (see Compatibility), `version`, `previous_version` (null for the first), `generated_at`, `lists`, `delta`, `changes`, `files`, `validation`, `acceptances` and `provenance`. `delta` is `path`, `sha256`, `bytes` and the `added`, `changed` and `removed` counts of the version's delta file, which is fetched at the version's tag, or null when the version has none; `changes` gives the same three counts. In `lists`, per list: the source file it was built from (name, sha256, size, the publisher's "data as of" date), the code that built it (`parser`, see Parser versions), the number of entries (`entities`), how many of them are in force (`listed`: those without `delisted_on`), how many are of each `entity_type` (`entity_types`), how many records the source repeated and were merged into an entry, a reference differing from an earlier one only in case among them (`merged_duplicates`), the number of rejected records, the data files with their sha256, and `carried_forward_from` when the list was not rebuilt in this version. `files` maps every data and delta file to its sha256. `validation` gives the path, sha256 and size of the version's `data/validation.json`, and `acceptances` who accepted a list a check would have held back, and why (see Validation). `provenance` names the build that published the version (see Provenance). Older manifests lack `listed`, `entity_types` and `merged_duplicates`, and so does a list carried forward from one of them. Manifests published before `validation` and `acceptances` existed lack both, and those published before `provenance` existed lack it. |
 | `data/validation.json` | How one version was checked before it was published, and every record in the publishers' files that could not be used (see Validation). It belongs to a version only through that version's manifest. |
-| `data/<CODE>.ndjson` | The full current snapshot of one list, one entry per line, ordered by `id` compared byte by byte (`UNSC:10` comes before `UNSC:9`). |
+| `data/<CODE>.ndjson` | The full current snapshot of one list, one entry per line, ordered by `id` compared byte by byte (`UNSC:10` comes before `UNSC:9`). A list can leave the dataset: from the version that drops it, the manifest no longer lists it and its file is gone, and that version's delta has no lines for it. A list that comes back is all additions in the delta of the version that brings it back. |
 | `deltas/<version>.ndjson` | What changed in that version, one operation per line. The lines are grouped by list, in the order the codes are given for `list` under Entry, and ordered by `id` within each list as in a snapshot. That list order is not alphabetical, so the file as a whole need not be in `id` order. A list that did not change has no lines. |
 | `latest.json.sig`, `data/manifest.json.sig` | The publisher's signatures of `latest.json` and of the manifest. See Signatures. |
+| `examples/` | The reference consumers (see Consuming the dataset). |
 
-Every file uses LF line endings and every NDJSON file ends with a newline.
+Every file uses LF line endings. In an NDJSON file every line ends with one, the
+last included, so a file with no lines, such as an empty delta or a list with no
+entries, is 0 bytes.
+
+## Compatibility
+
+`schema_version`, in `latest.json` and in every manifest, numbers the layout of the
+files and the shape of the records this document describes.
+`normalization_version`, in every manifest, numbers how `normalized` names are
+made (see Normalised names). Both are 1.
+
+Without a new number, the publisher only adds:
+
+- a key to any object in any file;
+- a file;
+- a list (a list can also leave the dataset, see Files);
+- a value to a set this document lists: an `entity_type`, a name's `type` or
+  `strength`, a reference's `scheme`, or a `check` in `data/validation.json`.
+
+Ignore a key, a file or a value you do not know, and never refuse a version for
+carrying one. An entry whose `entity_type` you do not know is still a listed
+party, and its names are still to be screened.
+
+Anything else takes a new `schema_version`: a key removed, renamed or changed in
+what it holds or means, a new `op`, a change to the canonical form or to how
+`content_hash` is made, or a change to the steps under Signatures or Consuming
+the dataset. A change to the `normalized` form of any name takes a new
+`normalization_version`, since a consumer that normalises its own names to match
+must change with it.
+
+**A new number is announced at least 90 days ahead.** `README.md` and this
+document say what changes and the date from which new versions carry the new
+number. No second feed is published alongside: from that date every new version
+carries the new number only, and versions already published keep theirs at their
+tags. A key due to go is marked deprecated here when its removal is announced.
+Refuse a version whose `schema_version` or `normalization_version` you were not
+written for, and keep the version you hold (`unsupported_version`, see When to
+refuse). A consumer that reads only one number refuses every version published
+under the other, so an upgrade made during the notice should read both numbers
+until the date has passed.
+
+Signing keys are not numbered here: `README.md` lists the keys in use. It is
+rewritten only when a version is published, so a `latest.json` signed with a new
+key can reach you before any `README.md` lists that key. Refuse it
+(`unknown_key`) and keep the version you hold until you trust the new key.
+`README.md` itself is not signed, so check a new key before you trust it.
 
 ## Versions
 
 `YYYY.MM.DD` (UTC), then `YYYY.MM.DD.2`, `.3` for further publishes the same day.
-Each version is an annotated git tag `v<version>`. Tags are never moved or deleted,
-so the files of any version can be fetched at its tag.
+Order versions by comparing their dot-separated parts as numbers, a missing
+fourth part counting as 1: `2026.11.01` comes before `2026.11.01.2`, which comes
+before `2026.11.02`, and `.10` comes after `.9`. Compared as text, they come out
+wrong. Each version is an annotated git tag `v<version>`. Tags are never moved or
+deleted, so the files of any version can be fetched at its tag.
 
 To stay current, a consumer reads `latest.json` and then either:
 
@@ -31,8 +87,9 @@ To stay current, a consumer reads `latest.json` and then either:
 
 `versions.json` is not signed. Before applying a chain, check it against the signed
 manifests: each version's manifest, fetched and verified at its own tag, must name
-the version before it in the chain as `previous_version`. If any does not, load the
-full snapshot of the latest version instead.
+the version before it in the chain as `previous_version`. If any does not, or
+cannot be fetched or verified, there is no chain: load the full snapshot of the
+version you want instead.
 
 A full load should remove entries the snapshot no longer contains. After applying a
 delta chain, the consumer holds exactly what a full load of the last version gives.
@@ -45,7 +102,8 @@ each gives its version's data files.
 
 A version is published only when something changed, or when a person accepted a
 list a check would have held back (see Acceptances). `checked_at` in `latest.json`
-is when every source was last read, whether or not that produced a version: on a
+is when the publisher last read every source in one run, whether or not that
+produced a version: on a
 day when nothing changed it moves forward and the version stays the same. A consumer
 can tell a quiet week from a dataset nobody is maintaining by its age. Versions
 published before `checked_at` existed lack it; read `generated_at` in its place.
@@ -62,7 +120,10 @@ every version ever withdrawn, oldest first:
 ]
 ```
 
-`withdrawn_at` is UTC, in exactly that form. The list is cumulative: every
+That is the published form: a list, each entry an object whose `version` is a
+version as under Versions, whose `withdrawn_at` is UTC in exactly that form, and
+whose `reason` is a string that is not empty. The order is the publisher's, and a
+consumer need not check it. The list is cumulative: every
 `latest.json` published after a withdrawal carries it forward, so a consumer that
 was offline on the day still learns of it. A `latest.json` without `withdrawn` has
 withdrawn nothing, and `latest.json` never names as its `version` a version it also
@@ -72,6 +133,15 @@ is not signed: judge a withdrawal by the list in `latest.json`. Its delta leaves
 `main` branch and stays at its tag, and no manifest published after the withdrawal
 lists it in `files`.
 
+When the last good version can no longer be verified, because the key that signed
+it has been retired, `latest.json` points forward instead, to a new version
+published with the withdrawal. It holds the last good version's data files byte
+for byte, signed with a key in use, names the last good version as
+`previous_version`, carries every list forward from it (`carried_forward_from`),
+and has an empty delta. A consumer treats it as any other version: on the last good
+version it applies the empty delta, and on the withdrawn version it loads it in
+full.
+
 A consumer should:
 
 - never load a withdrawn version, whether `latest.json` or a person asks for it;
@@ -80,11 +150,15 @@ A consumer should:
 - leave withdrawn versions out of a delta chain. The version published after a
   withdrawal follows on from the last good version and names it as
   `previous_version`;
-- refuse a `latest.json` whose `version` is older than the one it holds, unless that
-  `latest.json` withdraws the version it holds. Only a withdrawal moves the
-  published version back, so anything else is an old copy being replayed or a
-  mistake at the publisher. Keep the version held until it is explained;
-- refuse a `latest.json` whose `withdrawn` is not in the form above.
+- when it moves to the version `latest.json` names, refuse a `latest.json` whose
+  `version` is older than the one it holds, unless that `latest.json` withdraws
+  the version it holds. Only a withdrawal moves the published version back, so
+  anything else is an old copy being replayed or a mistake at the publisher. Keep
+  the version held until it is explained. Going back to a version you name is
+  not this (see Going back);
+- refuse a `latest.json` whose `withdrawn` is not in the form above. A
+  `latest.json` without the key has withdrawn nothing; `null` or an object in its
+  place is not the form.
 
 No version had been withdrawn when this section was written, on 30 October 2026.
 
@@ -105,6 +179,27 @@ The limits are the publisher's judgement of each list's usual pace. The block
 carries no verdict: a status worked out at publish time would itself be stale by
 the time you read it, so judge each list against your own clock. DFAT's date is
 when its workbook was saved, because its sheet title often carries none.
+
+The publisher's own installations, and the reference consumers, judge a list by
+counting whole days from a date to today, both in UTC:
+
+- **With `max_data_age_days`**, from `data_as_of`. More days than the limit, and
+  the list is out of date. A null `data_as_of` is a warning, not a stale list: it
+  almost always means the publisher's file lost its date, not that the list
+  stopped.
+- **With only `max_unchanged_days`**, from the day in `last_changed_in` (its first
+  three parts). More days than the limit is a warning.
+- **With neither**, the list is not judged.
+
+A list's own `checked_at` can be later than the one at the top of `latest.json`,
+which moves only when every list was read; judge the one at the top.
+
+Judge `checked_at` against your clock as well. The publisher reads every list
+every night, so it should never be much more than a day old; the publisher's own
+installations count the dataset out of date once it is 48 hours old. A list past
+its `max_data_age_days`, or a `checked_at` that old, does not make the entries
+you hold wrong, only possibly incomplete: keep screening with them and find out
+why.
 
 A version is never published from a file dated earlier than the one it replaces,
 or from one that lost the date the last one had, unless a person has checked and
@@ -306,14 +401,18 @@ of the same name ending `.sig`:
 }
 ```
 
-The signature is over the file's exact bytes as fetched, with no canonicalisation.
+The signature here, and each public key in `README.md`, is standard base64 with
+its padding. The signature is over the file's exact bytes as fetched, with no
+canonicalisation.
 The manifest gives the sha256 of every data and delta file in `files`, and of
 `data/validation.json` in `validation`, so one verified manifest vouches for the
 whole version. To verify:
 
 1. Fetch the file and its `.sig` from the same ref (the tag for a manifest, `main`
    for `latest.json`).
-2. Look up `key_id` among the public keys listed in `README.md`. Refuse an unknown key.
+2. Look up `key_id` among the public keys listed in `README.md`. Refuse an unknown key,
+   except on a manifest between the version you hold and the one you load, which
+   only proves a delta chain (see Consuming the dataset, step 5).
 3. Verify the signature over the bytes you fetched, and only then parse them. For
    example, in PHP: `sodium_crypto_sign_verify_detached($signature, $bytes, $publicKey)`;
    in Python with PyNaCl: `VerifyKey(public_key).verify(bytes, signature)`.
@@ -327,6 +426,122 @@ whole version. To verify:
 
 `latest.json` is signed again every day, when `checked_at` moves. Versions published
 before signing began have no `.sig` files.
+
+## Consuming the dataset
+
+A consumer keeps a copy of the lists and brings it to the version `latest.json`
+names. These are the steps; each names the section that says what it checks.
+Anything refused leaves the copy as it was (see When to refuse).
+
+1. Fetch `latest.json` from `main` and verify it (Signatures). Refuse it if its
+   `withdrawn` is not in the published form, or if it withdraws the version it
+   names (Withdrawn versions).
+2. Choose the version to load: the one `latest.json` names, or one you asked for
+   (see Going back). Never load a version `latest.json` withdraws. When you load
+   the one `latest.json` names, refuse it if it is older than the one you hold
+   and `latest.json` does not withdraw the one you hold (Versions gives the
+   order).
+3. If you already hold that version, and the publisher has not withdrawn it, you
+   are done. Keep the verified `latest.json`: its `checked_at` and `sources` are
+   what you judge freshness by (Freshness).
+4. Fetch the version's `data/manifest.json` at its tag and verify it. Check that it
+   is JSON, that its `version` is the one you asked for and, for the version
+   `latest.json` names, that its sha256 is `manifest_sha256`. Refuse it unless its
+   `schema_version` and `normalization_version` are numbers you read
+   (Compatibility).
+5. Load it in full when you hold nothing, when the publisher withdrew the version
+   you hold, or when the version wanted comes before it. Otherwise follow the
+   deltas, if there is a chain to follow (Versions):
+   - take the versions after the one you hold, up to the one wanted, in the order
+     of `versions.json` from `main`, leaving out every version `latest.json`
+     withdraws;
+   - fetch and verify each one's manifest at its own tag. Each must name the
+     version before it in the chain as `previous_version` and have a `delta`.
+     If one does not, or cannot be fetched or verified, there is no chain, so
+     load in full. That is not a refusal: a manifest signed with a key since
+     retired is the usual case, and the version wanted is signed with a key in
+     use;
+   - fetch each delta file at its own version's tag, at `delta.path`, and check
+     it against `delta.sha256` (the same sha256 is in `files`).
+6. Build the new copy beside the one you hold, never over it.
+   - **In full:** fetch `data/<CODE>.ndjson` for every list in the manifest's
+     `lists` and check each against `files`.
+   - **By deltas:** apply each version's lines to the lists you hold, version by
+     version (Delta line). Check each line against what you hold first, matching
+     `id` exactly, byte for byte: an `added` `id` is not held, and a `changed` or
+     `removed` one is held with `previous_content_hash` as its `content_hash`.
+     Write each entry as the line carries it, in canonical form (Canonical form
+     and hash), and each list in `id` order. A list the manifest no longer has
+     leaves your copy. Then check every list against the manifest's `files`: the
+     copy must now be a full load's, byte for byte. If a line cannot be read or
+     does not fit, or a list does not match, load the version in full instead.
+7. Switch to the new copy in one step, so that whatever screens with it sees one
+   version or the other and never a mix, then keep the verified `latest.json`.
+
+The publisher's own installations load in full when more than 90 versions
+behind, rather than apply a long chain. A copy you rebuild yourself, as in step
+6, need not be stored as files: a database that holds the same entries is the
+same copy. The check against `files` is then out of reach, and a count of
+entries alone misses an entry changed in place. Either keep the verified files
+and load the database from them, or check every entry you hold against its
+`content_hash` (Canonical form and hash) as well as each list's count against
+the manifest's `entities`.
+
+### A full resync
+
+Load the version `latest.json` names in full, whatever you hold: steps 1 to 4,
+then the full load in steps 6 and 7. Run one whenever the copy may have been
+changed by anything but these steps, such as a restore from a backup.
+
+### Going back
+
+Name the version and load it in full (steps 1, 2, 4, 6 and 7): a delta only goes
+forward. `latest.json` is still fetched and verified first, because you can go
+back only to a version it does not withdraw. A version you name is not refused
+for being older than the one you hold. You can go back only to one signed with
+a key you trust: the versions to 2026.10.17 are signed
+with a key since retired, which `README.md` no longer lists, and those before
+2026.09.29 are not signed at all. The next run that asks for no version moves
+forward again, to the one `latest.json` names.
+
+### When to refuse
+
+A refusal keeps the version you hold, which stays a complete version: screen
+with it while you find out why.
+
+| Code | When | What to do |
+| --- | --- | --- |
+| `fetch_failed` | A file could not be fetched: no answer, or a status other than 200. A `.sig` that is missing is `not_signed`. | Try again later. |
+| `not_signed` | `latest.json`, or the manifest of the version you load, has no `.sig` beside it. | Every version since 2026.09.29 is signed, so treat it as tampering. |
+| `unknown_key` | The signature of `latest.json`, or of the manifest of the version you load, names a key you do not trust. | See Compatibility on new keys; otherwise treat it as tampering. |
+| `bad_signature` | A `.sig` is not in the form under Signatures, is not `ed25519`, or does not match the file's bytes. | Within a few minutes of a publish, try again: GitHub caches each file for up to five minutes, so a file and its signature can briefly disagree. Otherwise treat it as tampering. |
+| `manifest_mismatch` | The manifest of the version you load is not JSON, names another version than its tag's, or is not the one `latest.json` names. | As `bad_signature`. |
+| `file_mismatch` | A data or delta file does not match the sha256 its manifest gives. | As `bad_signature`. |
+| `bad_latest` | `latest.json` names no version, its `withdrawn` is not in the published form, or it withdraws the version it names. | Keep the version you hold until it is explained. |
+| `went_backwards` | You load the version `latest.json` names, it is older than the one you hold, and `latest.json` does not withdraw the one you hold. | An old copy is being served, or the publisher made a mistake. Keep the version you hold until it is explained. |
+| `withdrawn` | You asked for a version `latest.json` withdraws. | Ask for another. |
+| `unsupported_version` | The manifest's `schema_version` or `normalization_version` is one you were not written for. | Upgrade the consumer (see Compatibility). |
+
+Three things are not refused, and the version is loaded in full instead (steps 5
+and 6):
+- a chain the manifests between do not prove, whatever the reason, including
+  one of them under a key you do not trust;
+- a delta that does not fit the copy you hold;
+- a copy that does not match its manifest once the deltas are applied.
+
+A delta file that does not match its sha256 is still `file_mismatch`.
+
+### The reference consumers
+
+`examples/php/consumer.php` (PHP 8.1 or later, with the curl, json and sodium
+extensions) and `examples/python/consumer.py` (Python 3.9 or later, with PyNaCl
+from `examples/python/requirements.txt`) take each step above, keep their copy as
+files with a `state.json` naming the version held, and print the code of anything
+they refuse. Neither loads a version published before signing began. Before any
+change to either of them, or to the code that publishes the dataset, is merged,
+both are run against a dataset built by that code: from an empty copy to the
+latest version, through deltas, a withdrawal, a rollback and each refusal they can
+meet. `README.md` says how to run them.
 
 ## Entry
 
@@ -369,7 +584,9 @@ derived: `<country>/<schedule or ->/<item>`, each part slugged. A renumbering by
 publisher appears as a removal and an addition.
 
 No two entries of a list have references that differ only in case, so a
-consumer may compare them without case. From 2026-10-31, when a publisher's
+consumer may compare them without case when it searches. Apply a delta by `id`
+compared exactly, though: a reference whose case changes is a removal and an
+addition, and in `id` order the addition can come first. From 2026-10-31, when a publisher's
 file has such a pair, the later record is merged into the first, the entry keeps
 the first spelling, and the later one is counted in `merged_duplicates` and
 listed under `kept_with_warning` (see Rejected records). None of the versions
@@ -382,6 +599,15 @@ ordered by the canonical encoding of their elements, with `primary` names first;
 encoding is JSON without whitespace, with Unicode and slashes unescaped. Every
 line in a data file is the canonical form of its entry. To verify an entry,
 remove `content_hash`, re-encode canonically and compare the sha256.
+
+Inside a string only `"` and `\` are escaped, as `\"` and `\\`, with the control
+characters U+0000 to U+001F, as `\b`, `\f`, `\n`, `\r` and `\t` or as `\u00xx` in
+lower case, and U+2028 and U+2029, as `\u2028` and `\u2029`. Every other
+character is written as itself, in UTF-8. That is PHP's `json_encode()` with
+`JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES`. In Python it is
+`json.dumps(value, ensure_ascii=False, separators=(",", ":"))` with U+2028 and
+U+2029 then escaped, on a value whose keys and lists are already in canonical
+order, as an entry in a delta line's `entity` is.
 
 ### Normalised names
 

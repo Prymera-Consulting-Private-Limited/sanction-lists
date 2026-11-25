@@ -190,6 +190,32 @@ console.log("verified", latest.version, "and data/UNSC.ndjson");
 
 </details>
 
+### Keep a verified copy
+
+`examples/` holds two reference consumers, one in PHP and one in Python, that
+keep a copy of every list in a directory of your choosing. The first run loads
+every list in full. Later runs apply the changes published since and check the
+result against the newest signed manifest. Where those changes cannot be applied
+or proven, they load the newest version in full instead. Anything that does not
+check out leaves the copy as it was, and a version the publisher withdrew is
+never loaded.
+`SCHEMA.md`, under Consuming the dataset, gives the steps they take and the
+codes they refuse with.
+
+```sh
+# PHP 8.1 or later, with the curl, json and sodium extensions
+php examples/php/consumer.php sync --store=./sanctions --trust=KEY_ID:PUBLIC_KEY
+
+# Python 3.9 or later
+pip install --require-hashes -r examples/python/requirements.txt
+python examples/python/consumer.py sync --store=./sanctions --trust=KEY_ID:PUBLIC_KEY
+```
+
+Give `--trust` once for each row of the table under [Signatures](#signatures),
+as its key id and public key joined by a colon. Run `sync` every day after the
+nightly publish has landed (see below). `status` says which version you hold and
+how fresh each list is, and `sync --to=VERSION` goes back to an earlier version.
+
 ## How often it updates
 
 Every list is read every night. The run is scheduled for 22:00 UTC; GitHub
@@ -236,7 +262,9 @@ built from (its sha256 and the publisher's own "data as of" date).
 - `deltas/<version>.ndjson` lists what changed in that version: each line is
   `added`, `changed` (with the entry's full new state) or `removed`.
 - `versions.json` lists every version in order, so a consumer that is several
-  versions behind can apply the deltas in sequence.
+  versions behind can apply the deltas in sequence. `SCHEMA.md`, under
+  Consuming the dataset, says how to prove that sequence from the signed
+  manifests, and when to load in full instead.
 - `data/validation.json` records the checks run on a version before it was
   published, whether each passed or was accepted, and every record in a
   publisher's file that could not be used. The
@@ -246,7 +274,9 @@ built from (its sha256 and the publisher's own "data as of" date).
   snapshot stays reachable.
 
 Versions are dated `YYYY.MM.DD`, with `.2`, `.3` for a second or third publish
-on the same day. The record format is described in `SCHEMA.md`.
+on the same day. The record format is described in `SCHEMA.md`, which also says
+what may change in it, and how far ahead a change you would have to act on is
+announced: at least 90 days.
 
 ## Signatures
 
