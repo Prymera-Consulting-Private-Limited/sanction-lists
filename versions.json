@@ -509,5 +509,19 @@
             "changed": 27,
             "removed": 11
         }
+    },
+    {
+        "version": "2026.11.27",
+        "tag": "v2026.11.27",
+        "previous_version": "2026.11.25",
+        "generated_at": "2026-11-27T04:00:55Z",
+        "delta": {
+            "path": "deltas/2026.11.27.ndjson",
+            "sha256": "87eef2ecbd0e5ec0a5a9cfaebf6846fa016a77a1bc4e90b4a026429c332a4072",
+            "bytes": 9059280,
+            "added": 16,
+            "changed": 3515,
+            "removed": 9
+        }
     }
 ]

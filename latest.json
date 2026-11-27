@@ -1,63 +1,63 @@
 {
     "schema_version": 1,
-    "version": "2026.11.25",
-    "tag": "v2026.11.25",
-    "previous_version": "2026.11.21",
-    "generated_at": "2026-11-25T04:51:28Z",
-    "checked_at": "2026-11-25T04:51:28Z",
-    "manifest_sha256": "f49b2cdaa14fe64f5490f37933330b5666ff80c519ff3d2af654035e11e1d1d6",
+    "version": "2026.11.27",
+    "tag": "v2026.11.27",
+    "previous_version": "2026.11.25",
+    "generated_at": "2026-11-27T04:00:55Z",
+    "checked_at": "2026-11-27T04:00:55Z",
+    "manifest_sha256": "878e61d20ca99e9b9cf69c1bd6c79f8311f57af392d07816e2e2ab31dced39fa",
     "sources": {
         "UNSC": {
-            "checked_at": "2026-11-25T04:51:28Z",
-            "data_as_of": "2026-11-25",
-            "last_changed_in": "2026.11.21",
+            "checked_at": "2026-11-27T04:00:55Z",
+            "data_as_of": "2026-11-27",
+            "last_changed_in": "2026.11.27",
             "max_data_age_days": 21,
             "max_unchanged_days": null
         },
         "SECO": {
-            "checked_at": "2026-11-25T04:51:28Z",
+            "checked_at": "2026-11-27T04:00:55Z",
             "data_as_of": "2026-11-20",
             "last_changed_in": "2026.11.25",
             "max_data_age_days": 60,
             "max_unchanged_days": null
         },
         "OFAC-SDN": {
-            "checked_at": "2026-11-25T04:51:28Z",
+            "checked_at": "2026-11-27T04:00:55Z",
             "data_as_of": "2026-11-23",
             "last_changed_in": "2026.11.25",
             "max_data_age_days": 21,
             "max_unchanged_days": null
         },
         "OFAC-CONSOLIDATED": {
-            "checked_at": "2026-11-25T04:51:28Z",
+            "checked_at": "2026-11-27T04:00:55Z",
             "data_as_of": "2026-11-04",
             "last_changed_in": "2026.11.05",
             "max_data_age_days": 180,
             "max_unchanged_days": null
         },
         "THEUKLIST": {
-            "checked_at": "2026-11-25T04:51:28Z",
-            "data_as_of": "2026-11-24",
-            "last_changed_in": "2026.11.25",
+            "checked_at": "2026-11-27T04:00:55Z",
+            "data_as_of": "2026-11-26",
+            "last_changed_in": "2026.11.27",
             "max_data_age_days": 30,
             "max_unchanged_days": null
         },
         "EU-FINANCIAL-SANCTIONS": {
-            "checked_at": "2026-11-25T04:51:28Z",
-            "data_as_of": "2026-11-20",
-            "last_changed_in": "2026.11.21",
+            "checked_at": "2026-11-27T04:00:55Z",
+            "data_as_of": "2026-11-26",
+            "last_changed_in": "2026.11.27",
             "max_data_age_days": 45,
             "max_unchanged_days": null
         },
         "DFAT": {
-            "checked_at": "2026-11-25T04:51:28Z",
-            "data_as_of": "2026-11-22",
-            "last_changed_in": "2026.11.25",
+            "checked_at": "2026-11-27T04:00:55Z",
+            "data_as_of": "2026-11-26",
+            "last_changed_in": "2026.11.27",
             "max_data_age_days": 45,
             "max_unchanged_days": null
         },
         "CSEMA": {
-            "checked_at": "2026-11-25T04:51:28Z",
+            "checked_at": "2026-11-27T04:00:55Z",
             "data_as_of": null,
             "last_changed_in": "2026.11.25",
             "max_data_age_days": null,
