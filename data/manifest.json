@@ -1,9 +1,9 @@
 {
     "schema_version": 1,
     "normalization_version": 1,
-    "version": "2026.11.28",
-    "previous_version": "2026.11.27",
-    "generated_at": "2026-11-28T03:48:40Z",
+    "version": "2026.12.01",
+    "previous_version": "2026.11.28",
+    "generated_at": "2026-12-01T10:35:47Z",
     "lists": {
         "UNSC": {
             "title": "UN Consolidated Sanctions",
@@ -11,10 +11,10 @@
             "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
             "source": {
                 "file": "un-sc-consolidated.xml",
-                "sha256": "24676bb7f1ea86863fab3296f1d8c202fd83c7ea013fbda9448270cd2ed2dac4",
+                "sha256": "88335bdbe42c1b678c2c89ea4d2ab274ce49610d0aa37abbfd00c1d20706b25c",
                 "bytes": 2182296,
-                "data_as_of": "2026-11-28",
-                "data_as_of_raw": "2026-11-28T00:00:03.586Z"
+                "data_as_of": "2026-12-01",
+                "data_as_of_raw": "2026-12-01T00:00:04.055Z"
             },
             "parser": {
                 "name": "UnscParser",
@@ -147,10 +147,10 @@
             "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
             "source": {
                 "file": "uk-sanction-list.xml",
-                "sha256": "872d05a1271ea5422498c56f466f3d6b42691f6686ef000f3337737a68e58323",
-                "bytes": 22229727,
-                "data_as_of": "2026-11-26",
-                "data_as_of_raw": "26/11/2026"
+                "sha256": "2ca7674ae36183505f519fbac6e12267f4849ca5b0c0e22914d754b1825e363a",
+                "bytes": 22229574,
+                "data_as_of": "2026-12-01",
+                "data_as_of_raw": "01/12/2026"
             },
             "parser": {
                 "name": "UkSanctionsListParser",
@@ -169,8 +169,8 @@
             "files": [
                 {
                     "path": "data/THEUKLIST.ndjson",
-                    "sha256": "5187dd9bf4864336d641f85d80d3e4fc95710f42abdf15435ba5d2377f47ec4d",
-                    "bytes": 14531807
+                    "sha256": "44c00fb45cfd7c522ae2e8855a662fad9cf976022c546900c653582e7a50a265",
+                    "bytes": 14531773
                 }
             ],
             "carried_forward_from": null
@@ -249,8 +249,8 @@
             "url": "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/consolidated-consolide.aspx?lang=eng",
             "source": {
                 "file": "canada-sema-lmes.xml",
-                "sha256": "83fcd9a5cd9f1621a0138547110e5a850d05d9fbb0f87e1427d115a85a72faf9",
-                "bytes": 2922277,
+                "sha256": "f3b78a12e96d7b7f1598411ec10e1bdfed5118ff85ef41ccccb44122507ce135",
+                "bytes": 2944213,
                 "data_as_of": null,
                 "data_as_of_raw": null
             },
@@ -258,11 +258,11 @@
                 "name": "CsemaParser",
                 "version": 1
             },
-            "entities": 5781,
-            "listed": 5781,
+            "entities": 5823,
+            "listed": 5823,
             "entity_types": {
-                "individual": 3551,
-                "entity": 1499,
+                "individual": 3552,
+                "entity": 1540,
                 "vessel": 731,
                 "aircraft": 0
             },
@@ -271,34 +271,34 @@
             "files": [
                 {
                     "path": "data/CSEMA.ndjson",
-                    "sha256": "edeec4d99f23dcc39a0d78fab5adbdebddf4a24f735b1816318bea364279a48b",
-                    "bytes": 6016842
+                    "sha256": "e9a397d83955ffe9bb36164486abab35c42abb4750dc95bf8e0e6ee3401b3a24",
+                    "bytes": 6075073
                 }
             ],
             "carried_forward_from": null
         }
     },
     "delta": {
-        "path": "deltas/2026.11.28.ndjson",
-        "sha256": "d179e8d69a52811e49aa92db1672954b2fc3820c1db646d8189bb644ed7a9401",
-        "bytes": 4854624,
-        "added": 2,
-        "changed": 2073,
-        "removed": 4
+        "path": "deltas/2026.12.01.ndjson",
+        "sha256": "9c90b26075dd82cab5a8416004ea3554c61c4a799d6c650ddcf8086b7cddebee",
+        "bytes": 65561,
+        "added": 42,
+        "changed": 1,
+        "removed": 0
     },
     "changes": {
-        "added": 2,
-        "changed": 2073,
-        "removed": 4
+        "added": 42,
+        "changed": 1,
+        "removed": 0
     },
     "files": {
-        "data/CSEMA.ndjson": "edeec4d99f23dcc39a0d78fab5adbdebddf4a24f735b1816318bea364279a48b",
+        "data/CSEMA.ndjson": "e9a397d83955ffe9bb36164486abab35c42abb4750dc95bf8e0e6ee3401b3a24",
         "data/DFAT.ndjson": "4b239779aed59781df06b63f2aff4236be035a6d78b6cb4e7ea82c255a206a9b",
         "data/EU-FINANCIAL-SANCTIONS.ndjson": "125d568507d82e9511139cba7cc3217481c7a826dc02c69658c6e6b186154785",
         "data/OFAC-CONSOLIDATED.ndjson": "01ba0353af41d77815f881b9da9c1ae88d101574e96fb8febf11f9fd0ee5edd0",
         "data/OFAC-SDN.ndjson": "f8e946416fcc93d1bab214653d976a38ff6626ec1a812cb4659feaf633309b7f",
         "data/SECO.ndjson": "176a3121848f1b9c2a2f54db2ca7a837dab44e9ff7f70b9f33c6aa21a63cfb88",
-        "data/THEUKLIST.ndjson": "5187dd9bf4864336d641f85d80d3e4fc95710f42abdf15435ba5d2377f47ec4d",
+        "data/THEUKLIST.ndjson": "44c00fb45cfd7c522ae2e8855a662fad9cf976022c546900c653582e7a50a265",
         "data/UNSC.ndjson": "2d79323c5f641f0f78c887158cbcb2c6657ae262824c5045728bb24302595c3c",
         "deltas/2026.09.25.ndjson": "586fcf1e7afc8951b95ee9dc6e8de02bb653645257782cc9130ef6080f621f79",
         "deltas/2026.09.29.ndjson": "969a80a1e0b340a6021dce891822e024d3154bbbfaa7ebbfd9575aa140fda34c",
@@ -337,16 +337,17 @@
         "deltas/2026.11.21.ndjson": "cd441cd5c0b3bc584369d9a0930413b422b16688993d39b34002166f05d97490",
         "deltas/2026.11.25.ndjson": "f61215ef65c4abedbb1f30f857423ab5f4270caab9e9bde8dcc77aabccfa264a",
         "deltas/2026.11.27.ndjson": "87eef2ecbd0e5ec0a5a9cfaebf6846fa016a77a1bc4e90b4a026429c332a4072",
-        "deltas/2026.11.28.ndjson": "d179e8d69a52811e49aa92db1672954b2fc3820c1db646d8189bb644ed7a9401"
+        "deltas/2026.11.28.ndjson": "d179e8d69a52811e49aa92db1672954b2fc3820c1db646d8189bb644ed7a9401",
+        "deltas/2026.12.01.ndjson": "9c90b26075dd82cab5a8416004ea3554c61c4a799d6c650ddcf8086b7cddebee"
     },
     "validation": {
         "path": "data/validation.json",
-        "sha256": "3060645c3fd53058c3f413b5264f5e88a1a5af7738f8e58abf253a882cbcab28",
-        "bytes": 18479
+        "sha256": "f0acbb8c3b64161dfad988cdc6332b3adbf3dbe6b95b8e0b98fdd198c5b94786",
+        "bytes": 18476
     },
     "acceptances": [],
     "provenance": {
-        "run_id": 46104476091,
+        "run_id": 46627233306,
         "run_attempt": 1,
         "console_commit": "f063cb6e971f899eb2f5ff6d487504597dfc56b2",
         "sbom_sha256": "c01e55f984f382125061c7e9fa2771c7f2d63ab71a8412a58f6496953cb7767c"

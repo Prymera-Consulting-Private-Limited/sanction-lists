@@ -5,7 +5,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.11.27"
+                "against": "2026.11.28"
             }
         },
         {
@@ -13,7 +13,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.11.27"
+                "against": "2026.11.28"
             }
         },
         {
@@ -21,7 +21,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.11.27"
+                "against": "2026.11.28"
             }
         },
         {
@@ -29,7 +29,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.11.27"
+                "against": "2026.11.28"
             }
         },
         {
@@ -37,7 +37,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.11.27"
+                "against": "2026.11.28"
             }
         },
         {
@@ -45,7 +45,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.11.27"
+                "against": "2026.11.28"
             }
         },
         {
@@ -53,7 +53,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.11.27"
+                "against": "2026.11.28"
             }
         },
         {
@@ -61,7 +61,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.11.27"
+                "against": "2026.11.28"
             }
         },
         {
@@ -133,8 +133,8 @@
             "check": "data_as_of",
             "outcome": "passed",
             "figures": {
-                "data_as_of": "2026-11-28",
-                "previous": "2026-11-27"
+                "data_as_of": "2026-12-01",
+                "previous": "2026-11-29"
             }
         },
         {
@@ -436,7 +436,7 @@
             "check": "data_as_of",
             "outcome": "passed",
             "figures": {
-                "data_as_of": "2026-11-26",
+                "data_as_of": "2026-12-01",
                 "previous": "2026-11-26"
             }
         },
@@ -466,8 +466,8 @@
             "check": "removals",
             "outcome": "passed",
             "figures": {
-                "removed": 4,
-                "previous_entities": 6305,
+                "removed": 0,
+                "previous_entities": 6303,
                 "max_share_basis_points": 50,
                 "refuse_from": 10
             }
@@ -477,8 +477,8 @@
             "check": "additions",
             "outcome": "passed",
             "figures": {
-                "added": 2,
-                "previous_entities": 6305,
+                "added": 0,
+                "previous_entities": 6303,
                 "max_share_basis_points": 500,
                 "refuse_from": 10
             }
@@ -499,7 +499,7 @@
             "figures": {
                 "entity_type": "individual",
                 "share_basis_points": 7147,
-                "previous_share_basis_points": 7146,
+                "previous_share_basis_points": 7147,
                 "max_shift_points": 5,
                 "refuse_from": 10
             }
@@ -510,7 +510,7 @@
             "outcome": "passed",
             "figures": {
                 "data_as_of": "2026-11-27",
-                "previous": "2026-11-26"
+                "previous": "2026-11-27"
             }
         },
         {
@@ -623,7 +623,7 @@
             "check": "additions",
             "outcome": "passed",
             "figures": {
-                "added": 0,
+                "added": 42,
                 "previous_entities": 5781,
                 "max_share_basis_points": 500,
                 "refuse_from": 10
@@ -634,7 +634,7 @@
             "check": "minimum_entities",
             "outcome": "passed",
             "figures": {
-                "entities": 5781,
+                "entities": 5823,
                 "min_entities": 5128
             }
         },
@@ -643,9 +643,9 @@
             "check": "type_mix",
             "outcome": "passed",
             "figures": {
-                "entity_type": "individual",
-                "share_basis_points": 6142,
-                "previous_share_basis_points": 6142,
+                "entity_type": "entity",
+                "share_basis_points": 2644,
+                "previous_share_basis_points": 2592,
                 "max_shift_points": 5,
                 "refuse_from": 10
             }
