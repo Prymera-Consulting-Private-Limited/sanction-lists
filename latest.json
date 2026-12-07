@@ -4,60 +4,60 @@
     "tag": "v2026.12.02",
     "previous_version": "2026.12.01",
     "generated_at": "2026-12-02T17:21:33Z",
-    "checked_at": "2026-12-06T03:07:01Z",
+    "checked_at": "2026-12-07T03:10:43Z",
     "manifest_sha256": "f9783a126edbfd9c37323d25169545749f504308bac252f65e467f5e1645ccca",
     "sources": {
         "UNSC": {
-            "checked_at": "2026-12-06T03:07:01Z",
+            "checked_at": "2026-12-07T03:10:43Z",
             "data_as_of": "2026-12-06",
             "last_changed_in": "2026.11.27",
             "max_data_age_days": 21,
             "max_unchanged_days": null
         },
         "SECO": {
-            "checked_at": "2026-12-06T03:07:01Z",
+            "checked_at": "2026-12-07T03:10:43Z",
             "data_as_of": "2026-11-20",
             "last_changed_in": "2026.11.25",
             "max_data_age_days": 60,
             "max_unchanged_days": null
         },
         "OFAC-SDN": {
-            "checked_at": "2026-12-06T03:07:01Z",
+            "checked_at": "2026-12-07T03:10:43Z",
             "data_as_of": "2026-12-02",
             "last_changed_in": "2026.12.02",
             "max_data_age_days": 21,
             "max_unchanged_days": null
         },
         "OFAC-CONSOLIDATED": {
-            "checked_at": "2026-12-06T03:07:01Z",
+            "checked_at": "2026-12-07T03:10:43Z",
             "data_as_of": "2026-11-04",
             "last_changed_in": "2026.11.05",
             "max_data_age_days": 180,
             "max_unchanged_days": null
         },
         "THEUKLIST": {
-            "checked_at": "2026-12-06T03:07:01Z",
+            "checked_at": "2026-12-07T03:10:43Z",
             "data_as_of": "2026-12-02",
             "last_changed_in": "2026.12.02",
             "max_data_age_days": 30,
             "max_unchanged_days": null
         },
         "EU-FINANCIAL-SANCTIONS": {
-            "checked_at": "2026-12-06T03:07:01Z",
+            "checked_at": "2026-12-07T03:10:43Z",
             "data_as_of": "2026-11-27",
             "last_changed_in": "2026.11.28",
             "max_data_age_days": 45,
             "max_unchanged_days": null
         },
         "DFAT": {
-            "checked_at": "2026-12-06T03:07:01Z",
+            "checked_at": "2026-12-07T03:10:43Z",
             "data_as_of": "2026-11-26",
             "last_changed_in": "2026.11.27",
             "max_data_age_days": 45,
             "max_unchanged_days": null
         },
         "CSEMA": {
-            "checked_at": "2026-12-06T03:07:01Z",
+            "checked_at": "2026-12-07T03:10:43Z",
             "data_as_of": null,
             "last_changed_in": "2026.12.01",
             "max_data_age_days": null,
