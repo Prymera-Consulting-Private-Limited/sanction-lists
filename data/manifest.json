@@ -1,9 +1,9 @@
 {
     "schema_version": 1,
     "normalization_version": 1,
-    "version": "2026.12.02",
-    "previous_version": "2026.12.01",
-    "generated_at": "2026-12-02T17:21:33Z",
+    "version": "2026.12.08",
+    "previous_version": "2026.12.02",
+    "generated_at": "2026-12-08T20:44:53Z",
     "lists": {
         "UNSC": {
             "title": "UN Consolidated Sanctions",
@@ -11,10 +11,10 @@
             "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
             "source": {
                 "file": "un-sc-consolidated.xml",
-                "sha256": "3f7e8553e72a8702089515a72c62b68b2b8b48a521f86b54d4ca291bb835183a",
+                "sha256": "a68c1927f5420b8f63cbca52c521e96417a68d296b9a22378bba19021ff72e8a",
                 "bytes": 2182296,
-                "data_as_of": "2026-12-02",
-                "data_as_of_raw": "2026-12-02T00:00:04.893Z"
+                "data_as_of": "2026-12-08",
+                "data_as_of_raw": "2026-12-08T00:00:05.044Z"
             },
             "parser": {
                 "name": "UnscParser",
@@ -45,20 +45,20 @@
             "url": "https://www.seco.admin.ch/seco/en/home/Aussenwirtschaftspolitik_Wirtschaftliche_Zusammenarbeit/Wirtschaftsbeziehungen/exportkontrollen-und-sanktionen/sanktionen-embargos.html",
             "source": {
                 "file": "seco.xml",
-                "sha256": "af36ab771463f0673b06ed52a401aae810f402016cb46fe89b0ac504b6a88d49",
-                "bytes": 43176263,
-                "data_as_of": "2026-11-20",
-                "data_as_of_raw": "2026-11-20"
+                "sha256": "71ac9abf93059c6dc34882190a0734e7a3018702763c6423e66d405ed5393a05",
+                "bytes": 47194233,
+                "data_as_of": "2026-12-08",
+                "data_as_of_raw": "2026-12-08"
             },
             "parser": {
                 "name": "SecoParser",
                 "version": 1
             },
-            "entities": 9064,
-            "listed": 7488,
+            "entities": 10633,
+            "listed": 9057,
             "entity_types": {
-                "individual": 4709,
-                "entity": 3624,
+                "individual": 5452,
+                "entity": 4450,
                 "vessel": 731,
                 "aircraft": 0
             },
@@ -67,8 +67,8 @@
             "files": [
                 {
                     "path": "data/SECO.ndjson",
-                    "sha256": "176a3121848f1b9c2a2f54db2ca7a837dab44e9ff7f70b9f33c6aa21a63cfb88",
-                    "bytes": 18620398
+                    "sha256": "449467aa22efd739f8aa311abb0bf2f37974a6040df2cd7e158eaadc7065786f",
+                    "bytes": 22226436
                 }
             ],
             "carried_forward_from": null
@@ -79,21 +79,21 @@
             "url": "https://sanctionslist.ofac.treas.gov/Home/SdnList",
             "source": {
                 "file": "ofac-sdn.xml",
-                "sha256": "11cf84536aa6c16d7fe025565f174d0a59d0de7bd4c9c778bfac36c6819b930f",
-                "bytes": 111121849,
-                "data_as_of": "2026-12-02",
-                "data_as_of_raw": "2026-12-02T00:00:00-05:00"
+                "sha256": "37100463d5f91d9e89a459453eab4d6235ebbc20a1bb55bdd1524b14801c45fe",
+                "bytes": 110988388,
+                "data_as_of": "2026-12-08",
+                "data_as_of_raw": "2026-12-08T00:00:00-05:00"
             },
             "parser": {
                 "name": "OfacEnhancedXmlParser",
                 "version": 1
             },
-            "entities": 19630,
-            "listed": 19630,
+            "entities": 19600,
+            "listed": 19600,
             "entity_types": {
-                "individual": 7574,
-                "entity": 10144,
-                "vessel": 1570,
+                "individual": 7558,
+                "entity": 10136,
+                "vessel": 1564,
                 "aircraft": 342
             },
             "merged_duplicates": 0,
@@ -101,8 +101,8 @@
             "files": [
                 {
                     "path": "data/OFAC-SDN.ndjson",
-                    "sha256": "48b0e20f19047df8e2b20091a2581a6ecff9634fa571395ca842966dbdc590fd",
-                    "bytes": 32670324
+                    "sha256": "b6c40805b6af778ab11252b2f53034b28be41c285fc7c595e7a1058848aaa6d9",
+                    "bytes": 32622189
                 }
             ],
             "carried_forward_from": null
@@ -147,10 +147,10 @@
             "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
             "source": {
                 "file": "uk-sanction-list.xml",
-                "sha256": "af8acf7d5babcc80b02c86bc699d09817b45e6c78ef025c22ec005ab8c4321a4",
-                "bytes": 22294404,
-                "data_as_of": "2026-12-02",
-                "data_as_of_raw": "02/12/2026"
+                "sha256": "0c3100f3cba8b86f56d87217a606606681b1b2ae78f2260d8d9e0bfa357f71ab",
+                "bytes": 22294411,
+                "data_as_of": "2026-12-07",
+                "data_as_of_raw": "07/12/2026"
             },
             "parser": {
                 "name": "UkSanctionsListParser",
@@ -169,8 +169,8 @@
             "files": [
                 {
                     "path": "data/THEUKLIST.ndjson",
-                    "sha256": "c27cc439d8ee9a3e2cc8db55febce3ae77006e42a877ebadc7b4be64f113153a",
-                    "bytes": 14575533
+                    "sha256": "150343bedb4daa3a6fa600b7ae5cf7a8bf6e0d53c39ef20febaddd9644f840d6",
+                    "bytes": 14575542
                 }
             ],
             "carried_forward_from": null
@@ -181,20 +181,20 @@
             "url": "https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions?locale=en",
             "source": {
                 "file": "eu-financial-sanctions.xml",
-                "sha256": "f12da5aeef57e6df3c80cf1f16aede5a70641d279f53553810bdb545820e7938",
-                "bytes": 26057792,
-                "data_as_of": "2026-11-27",
-                "data_as_of_raw": "2026-11-27T12:03:46.168+01:00"
+                "sha256": "a505edfa6c5b516bcfee4ce7047ac44744085e74300e80cd93155eafd7e343ba",
+                "bytes": 26595819,
+                "data_as_of": "2026-12-07",
+                "data_as_of_raw": "2026-12-07T15:34:39.034+01:00"
             },
             "parser": {
                 "name": "EuFinancialSanctionsParser",
                 "version": 1
             },
-            "entities": 6303,
-            "listed": 6303,
+            "entities": 6447,
+            "listed": 6447,
             "entity_types": {
-                "individual": 4505,
-                "entity": 1798,
+                "individual": 4648,
+                "entity": 1799,
                 "vessel": 0,
                 "aircraft": 0
             },
@@ -203,8 +203,8 @@
             "files": [
                 {
                     "path": "data/EU-FINANCIAL-SANCTIONS.ndjson",
-                    "sha256": "125d568507d82e9511139cba7cc3217481c7a826dc02c69658c6e6b186154785",
-                    "bytes": 13148755
+                    "sha256": "ed8d8ec9b75c1cd56c8902fa3ea5051b8425c80ec028cfc64b55c2e04a64af26",
+                    "bytes": 13496351
                 }
             ],
             "carried_forward_from": null
@@ -279,26 +279,26 @@
         }
     },
     "delta": {
-        "path": "deltas/2026.12.02.ndjson",
-        "sha256": "22a3533017f7faf2b2c8babb3d66b4d6826d2ac01be7b243a4c1ffc53aa22b0d",
-        "bytes": 46993,
-        "added": 18,
-        "changed": 0,
-        "removed": 0
+        "path": "deltas/2026.12.08.ndjson",
+        "sha256": "d7a26cb484131c7c96f0e91c555aca24c0797048248b39732ada4dad949012a6",
+        "bytes": 9393530,
+        "added": 1748,
+        "changed": 2259,
+        "removed": 65
     },
     "changes": {
-        "added": 18,
-        "changed": 0,
-        "removed": 0
+        "added": 1748,
+        "changed": 2259,
+        "removed": 65
     },
     "files": {
         "data/CSEMA.ndjson": "e9a397d83955ffe9bb36164486abab35c42abb4750dc95bf8e0e6ee3401b3a24",
         "data/DFAT.ndjson": "4b239779aed59781df06b63f2aff4236be035a6d78b6cb4e7ea82c255a206a9b",
-        "data/EU-FINANCIAL-SANCTIONS.ndjson": "125d568507d82e9511139cba7cc3217481c7a826dc02c69658c6e6b186154785",
+        "data/EU-FINANCIAL-SANCTIONS.ndjson": "ed8d8ec9b75c1cd56c8902fa3ea5051b8425c80ec028cfc64b55c2e04a64af26",
         "data/OFAC-CONSOLIDATED.ndjson": "01ba0353af41d77815f881b9da9c1ae88d101574e96fb8febf11f9fd0ee5edd0",
-        "data/OFAC-SDN.ndjson": "48b0e20f19047df8e2b20091a2581a6ecff9634fa571395ca842966dbdc590fd",
-        "data/SECO.ndjson": "176a3121848f1b9c2a2f54db2ca7a837dab44e9ff7f70b9f33c6aa21a63cfb88",
-        "data/THEUKLIST.ndjson": "c27cc439d8ee9a3e2cc8db55febce3ae77006e42a877ebadc7b4be64f113153a",
+        "data/OFAC-SDN.ndjson": "b6c40805b6af778ab11252b2f53034b28be41c285fc7c595e7a1058848aaa6d9",
+        "data/SECO.ndjson": "449467aa22efd739f8aa311abb0bf2f37974a6040df2cd7e158eaadc7065786f",
+        "data/THEUKLIST.ndjson": "150343bedb4daa3a6fa600b7ae5cf7a8bf6e0d53c39ef20febaddd9644f840d6",
         "data/UNSC.ndjson": "2d79323c5f641f0f78c887158cbcb2c6657ae262824c5045728bb24302595c3c",
         "deltas/2026.09.25.ndjson": "586fcf1e7afc8951b95ee9dc6e8de02bb653645257782cc9130ef6080f621f79",
         "deltas/2026.09.29.ndjson": "969a80a1e0b340a6021dce891822e024d3154bbbfaa7ebbfd9575aa140fda34c",
@@ -339,18 +339,29 @@
         "deltas/2026.11.27.ndjson": "87eef2ecbd0e5ec0a5a9cfaebf6846fa016a77a1bc4e90b4a026429c332a4072",
         "deltas/2026.11.28.ndjson": "d179e8d69a52811e49aa92db1672954b2fc3820c1db646d8189bb644ed7a9401",
         "deltas/2026.12.01.ndjson": "9c90b26075dd82cab5a8416004ea3554c61c4a799d6c650ddcf8086b7cddebee",
-        "deltas/2026.12.02.ndjson": "22a3533017f7faf2b2c8babb3d66b4d6826d2ac01be7b243a4c1ffc53aa22b0d"
+        "deltas/2026.12.02.ndjson": "22a3533017f7faf2b2c8babb3d66b4d6826d2ac01be7b243a4c1ffc53aa22b0d",
+        "deltas/2026.12.08.ndjson": "d7a26cb484131c7c96f0e91c555aca24c0797048248b39732ada4dad949012a6"
     },
     "validation": {
         "path": "data/validation.json",
-        "sha256": "efa7660643d6b5ffbe027b0a27da8beba21f5c5042690d1491062d9407d150ac",
-        "bytes": 18476
+        "sha256": "feb7ca57e6ee85c394edf2cbc9183c163543e6397660b8d9ae62b864df6b9dda",
+        "bytes": 18481
     },
-    "acceptances": [],
+    "acceptances": [
+        {
+            "list": "SECO",
+            "checks": [
+                "additions"
+            ],
+            "reason": "SECO added 1,569 entries to Ukraine annex 8 on 8 Dec 2026 (826 entities, 743 individuals), all listed 7 Dec with stated reasons; none removed. Checked against the refused run's file.",
+            "accepted_by": "PB-TommyShelby",
+            "run_url": "https://github.com/Prymera-Consulting-Private-Limited/console.remitso/actions/runs/48156582136/attempts/1"
+        }
+    ],
     "provenance": {
-        "run_id": 46932780866,
+        "run_id": 48156582136,
         "run_attempt": 1,
-        "console_commit": "f063cb6e971f899eb2f5ff6d487504597dfc56b2",
-        "sbom_sha256": "c01e55f984f382125061c7e9fa2771c7f2d63ab71a8412a58f6496953cb7767c"
+        "console_commit": "f7eaf0e5126fd2ea5bb243768c6349e4b65400d6",
+        "sbom_sha256": "e74ac9047f97749d3d0075b4a3a8ff49ede73c2f8ade84f41dfc52c9cbf0ede5"
     }
 }
