@@ -5,7 +5,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.02"
+                "against": "2026.12.08"
             }
         },
         {
@@ -13,7 +13,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.02"
+                "against": "2026.12.08"
             }
         },
         {
@@ -21,7 +21,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.02"
+                "against": "2026.12.08"
             }
         },
         {
@@ -29,7 +29,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.02"
+                "against": "2026.12.08"
             }
         },
         {
@@ -37,7 +37,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.02"
+                "against": "2026.12.08"
             }
         },
         {
@@ -45,7 +45,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.02"
+                "against": "2026.12.08"
             }
         },
         {
@@ -53,7 +53,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.02"
+                "against": "2026.12.08"
             }
         },
         {
@@ -61,7 +61,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.02"
+                "against": "2026.12.08"
             }
         },
         {
@@ -133,8 +133,8 @@
             "check": "data_as_of",
             "outcome": "passed",
             "figures": {
-                "data_as_of": "2026-12-08",
-                "previous": "2026-12-06"
+                "data_as_of": "2026-12-10",
+                "previous": "2026-12-09"
             }
         },
         {
@@ -164,7 +164,7 @@
             "outcome": "passed",
             "figures": {
                 "removed": 0,
-                "previous_entities": 9064,
+                "previous_entities": 10633,
                 "max_share_basis_points": 50,
                 "refuse_from": 10
             }
@@ -172,10 +172,10 @@
         {
             "list": "SECO",
             "check": "additions",
-            "outcome": "accepted",
+            "outcome": "passed",
             "figures": {
-                "added": 1569,
-                "previous_entities": 9064,
+                "added": 0,
+                "previous_entities": 10633,
                 "max_share_basis_points": 500,
                 "refuse_from": 10
             }
@@ -186,7 +186,7 @@
             "outcome": "passed",
             "figures": {
                 "listed": 9057,
-                "previous_listed": 7488,
+                "previous_listed": 9057,
                 "max_share_basis_points": 50,
                 "refuse_from": 10
             }
@@ -205,9 +205,9 @@
             "check": "type_mix",
             "outcome": "passed",
             "figures": {
-                "entity_type": "entity",
-                "share_basis_points": 4185,
-                "previous_share_basis_points": 3998,
+                "entity_type": "individual",
+                "share_basis_points": 5127,
+                "previous_share_basis_points": 5127,
                 "max_shift_points": 5,
                 "refuse_from": 10
             }
@@ -218,7 +218,7 @@
             "outcome": "passed",
             "figures": {
                 "data_as_of": "2026-12-08",
-                "previous": "2026-11-20"
+                "previous": "2026-12-08"
             }
         },
         {
@@ -247,8 +247,8 @@
             "check": "removals",
             "outcome": "passed",
             "figures": {
-                "removed": 65,
-                "previous_entities": 19630,
+                "removed": 0,
+                "previous_entities": 19600,
                 "max_share_basis_points": 192,
                 "refuse_from": 10
             }
@@ -259,7 +259,7 @@
             "outcome": "passed",
             "figures": {
                 "added": 35,
-                "previous_entities": 19630,
+                "previous_entities": 19600,
                 "max_share_basis_points": 500,
                 "refuse_from": 10
             }
@@ -269,7 +269,7 @@
             "check": "minimum_entities",
             "outcome": "passed",
             "figures": {
-                "entities": 19600,
+                "entities": 19635,
                 "min_entities": 17426
             }
         },
@@ -278,9 +278,9 @@
             "check": "type_mix",
             "outcome": "passed",
             "figures": {
-                "entity_type": "entity",
-                "share_basis_points": 5171,
-                "previous_share_basis_points": 5167,
+                "entity_type": "individual",
+                "share_basis_points": 3861,
+                "previous_share_basis_points": 3856,
                 "max_shift_points": 5,
                 "refuse_from": 10
             }
@@ -290,8 +290,8 @@
             "check": "data_as_of",
             "outcome": "passed",
             "figures": {
-                "data_as_of": "2026-12-08",
-                "previous": "2026-12-02"
+                "data_as_of": "2026-12-10",
+                "previous": "2026-12-08"
             }
         },
         {
@@ -436,8 +436,8 @@
             "check": "data_as_of",
             "outcome": "passed",
             "figures": {
-                "data_as_of": "2026-12-07",
-                "previous": "2026-12-02"
+                "data_as_of": "2026-12-09",
+                "previous": "2026-12-07"
             }
         },
         {
@@ -464,10 +464,10 @@
         {
             "list": "EU-FINANCIAL-SANCTIONS",
             "check": "removals",
-            "outcome": "passed",
+            "outcome": "accepted",
             "figures": {
-                "removed": 0,
-                "previous_entities": 6303,
+                "removed": 57,
+                "previous_entities": 6447,
                 "max_share_basis_points": 50,
                 "refuse_from": 10
             }
@@ -477,8 +477,8 @@
             "check": "additions",
             "outcome": "passed",
             "figures": {
-                "added": 144,
-                "previous_entities": 6303,
+                "added": 53,
+                "previous_entities": 6447,
                 "max_share_basis_points": 500,
                 "refuse_from": 10
             }
@@ -488,7 +488,7 @@
             "check": "minimum_entities",
             "outcome": "passed",
             "figures": {
-                "entities": 6447,
+                "entities": 6443,
                 "min_entities": 5609
             }
         },
@@ -498,8 +498,8 @@
             "outcome": "passed",
             "figures": {
                 "entity_type": "individual",
-                "share_basis_points": 7209,
-                "previous_share_basis_points": 7147,
+                "share_basis_points": 7128,
+                "previous_share_basis_points": 7209,
                 "max_shift_points": 5,
                 "refuse_from": 10
             }
@@ -509,8 +509,8 @@
             "check": "data_as_of",
             "outcome": "passed",
             "figures": {
-                "data_as_of": "2026-12-07",
-                "previous": "2026-11-27"
+                "data_as_of": "2026-12-10",
+                "previous": "2026-12-07"
             }
         },
         {
