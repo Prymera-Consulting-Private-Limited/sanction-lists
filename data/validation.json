@@ -5,7 +5,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.22"
+                "against": "2026.12.23"
             }
         },
         {
@@ -13,7 +13,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.22"
+                "against": "2026.12.23"
             }
         },
         {
@@ -21,7 +21,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.22"
+                "against": "2026.12.23"
             }
         },
         {
@@ -29,7 +29,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.22"
+                "against": "2026.12.23"
             }
         },
         {
@@ -37,7 +37,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.22"
+                "against": "2026.12.23"
             }
         },
         {
@@ -45,7 +45,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.22"
+                "against": "2026.12.23"
             }
         },
         {
@@ -53,7 +53,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.22"
+                "against": "2026.12.23"
             }
         },
         {
@@ -61,7 +61,7 @@
             "check": "delta_replay",
             "outcome": "passed",
             "figures": {
-                "against": "2026.12.22"
+                "against": "2026.12.23"
             }
         },
         {
@@ -133,8 +133,8 @@
             "check": "data_as_of",
             "outcome": "passed",
             "figures": {
-                "data_as_of": "2026-12-23",
-                "previous": "2026-12-22"
+                "data_as_of": "2026-12-24",
+                "previous": "2026-12-23"
             }
         },
         {
@@ -437,7 +437,7 @@
             "outcome": "passed",
             "figures": {
                 "data_as_of": "2026-12-23",
-                "previous": "2026-12-22"
+                "previous": "2026-12-23"
             }
         },
         {
@@ -582,7 +582,7 @@
             "check": "data_as_of",
             "outcome": "passed",
             "figures": {
-                "data_as_of": "2026-12-21",
+                "data_as_of": "2026-12-23",
                 "previous": "2026-12-21"
             }
         },
