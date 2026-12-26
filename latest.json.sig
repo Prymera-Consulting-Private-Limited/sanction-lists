@@ -1,5 +1,5 @@
 {
     "algorithm": "ed25519",
     "key_id": "08e25c1704f9f816",
-    "signature": "fBK1Dy0UWtYJXi10X1SoUKSdODLAnGiGTD9z485wySiSOyoYrbf+S1CbbYsXVZF5WzX6ci2+fSpVZgDeElAQBA=="
+    "signature": "AemVKgIVqs7qYm5gTb6g/uQ9h5kDntsQ63gmgf2ROEcI6WbKFhnLvMEZI4WghfjbHUX3kT/JfA7jqgO8umLwAA=="
 }
