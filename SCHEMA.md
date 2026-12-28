@@ -105,7 +105,11 @@ list a check would have held back (see Acceptances). `checked_at` in `latest.jso
 is when the publisher last read every source in one run, whether or not that
 produced a version: on a
 day when nothing changed it moves forward and the version stays the same. A consumer
-can tell a quiet week from a dataset nobody is maintaining by its age. Versions
+can tell a quiet week from a dataset nobody is maintaining by its age. On a night
+that could not read one list, or held back its changes, it does not move, even
+though the other lists were read and a version may have been published, so it can
+be earlier than `generated_at`. Each list's own `checked_at` then says which lists
+were read (see Freshness). Versions
 published before `checked_at` existed lack it; read `generated_at` in its place.
 
 ### Withdrawn versions
@@ -169,8 +173,8 @@ A dataset checked today can still hold a list whose publisher stopped updating i
 
 | Field | What it is |
 | --- | --- |
-| `checked_at` | When the list was last read. A partial publish that did not read it leaves the earlier value. |
-| `data_as_of` | The publisher's own date for its file, as last read (`YYYY-MM-DD`), or null when the file carried none. It can move on a day with no new version, when a publisher re-dates an unchanged file. |
+| `checked_at` | When the list was last read. A run that carries the list forward leaves the earlier value: a partial publish that did not read it, or a night that could not read it or held back its changes (see below). |
+| `data_as_of` | The publisher's own date for its file, as last read (`YYYY-MM-DD`), or null when the file carried none. It can move on a day with no new version, when a publisher re-dates an unchanged file. A run that carries the list forward leaves it as it was. |
 | `last_changed_in` | The version that last changed the list's entries. |
 | `max_data_age_days` | How old `data_as_of` may get before the list should count as stale. Null for a list whose publisher dates nothing. |
 | `max_unchanged_days` | For a list with no date: how long it may go unchanged before a warning. Undated lists are often quiet for long stretches, so this is a warning, not a fault. |
@@ -191,21 +195,50 @@ counting whole days from a date to today, both in UTC:
   three parts). More days than the limit is a warning.
 - **With neither**, the list is not judged.
 
-A list's own `checked_at` can be later than the one at the top of `latest.json`,
-which moves only when every list was read; judge the one at the top.
+A night that cannot read a list, because its file could not be fetched or could
+not be read to its end, or that reads it and has its changes held back by a check
+(see Checks), still publishes the other lists. That list is carried forward
+as it was last published (`carried_forward_from` in the manifest): its data file
+is the same byte for byte, the delta has no lines for it, and its own
+`checked_at` and `data_as_of` keep their earlier values. The night's commit,
+whether it publishes a version or only records the check, names each list held
+back and why. A check that held a list back usually holds it back again each
+night until a person has checked it (see Acceptances). A night that can use no
+list at all, or holds back a list it cannot carry forward, publishes nothing: a
+list never published before, or one published under another `schema_version` or
+`normalization_version`, cannot be carried into a version.
 
-Judge `checked_at` against your clock as well. The publisher reads every list
-every night, so it should never be much more than a day old; the publisher's own
-installations count the dataset out of date once it is 48 hours old. A list past
-its `max_data_age_days`, or a `checked_at` that old, does not make the entries
-you hold wrong, only possibly incomplete: keep screening with them and find out
-why.
+`checked_at` at the top of `latest.json` says when every list was last read in
+one run, so it does not move on such a night: it can stand still for days while
+the other lists are read and new versions are published. The lists read since
+have a later `checked_at` of their own. Judge each list by its own `checked_at`:
+a list whose value has stopped while the others move is a list held back.
+Only a `latest.json` with no `sources` leaves the one at the top to judge.
 
-A version is never published from a file dated earlier than the one it replaces,
+Judge them against your clock. The run is nightly, so a list read as usual has a
+`checked_at` no more than about a day old. The publisher's own installations, once
+updated for this change, count a list out of date once its own `checked_at` is
+more than 48 hours old, and name it; they count the whole dataset out of date
+only when no list has been read for 48 hours. Judging only the `checked_at` at the
+top, as the reference consumers do, is still safe, but it reports the whole
+dataset out of date, naming no list, once a single list has been held back that
+long, and also when different lists are held back on different nights though
+each is still read in time. A list past its `max_data_age_days`, or a
+`checked_at` that old, does not make the entries you hold wrong, only possibly
+incomplete: keep screening with them and find out why.
+
+*Until 25 December 2026 this section said to judge the `checked_at` at the top:
+the publisher reads every list every night, so it should never be much more than
+a day old, and the publisher's own installations counted the dataset out of date
+once it was 48 hours old. That held while a night that could not read one list
+published nothing at all. Such a night now publishes the other lists, so the one
+at the top can stand still while every list but one is still read.*
+
+A list is never published from a file dated earlier than the one it replaces,
 or from one that lost the date the last one had, unless a person has checked and
-accepted it. That version's manifest then says who accepted it and why, in
-`acceptances` (see Acceptances). Versions published before `sources` existed lack
-it.
+accepted it: until then it is held back, as above. The version that publishes it
+then says who accepted it and why, in its manifest's `acceptances` (see
+Acceptances). Versions published before `sources` existed lack it.
 
 Some versions have no delta: the first one (there is nothing to compare it with),
 and any whose delta would be too large to publish (every entry changed at once).
@@ -277,14 +310,19 @@ record, not that one's, and says nothing about it.
 
 ### Checks
 
-`checks` lists every check the publisher ran, in the order it ran them: first
-`delta_replay` for every list, in the order the codes are given for `list` under
+`checks` lists every check behind what the version publishes, in this order:
+first `delta_replay` for every list, in the order the codes are given for `list` under
 Entry; then, for each list rebuilt in this version that the version before also
 carried, in the same order, `rejections`, `merged_duplicates`, `removals`,
 `additions`, `in_force` (only for a list held to it), `minimum_entities`,
-`type_mix` and `data_as_of`. A list carried forward was not read, so the change
-checks do not run for it, and the first version has nothing to compare with, so
-it records no checks at all. Versions published before
+`type_mix` and `data_as_of`. A list carried forward has no change checks: it was
+not read, could not be read to its end, or had its changes held back by a check
+(see Freshness). In the last case the checks run on that reading, the one that
+held it back among them, are left out with it. The first version has nothing to
+compare with, so it records no checks at all. *This used to say that `checks`
+lists every check the publisher ran, in the order it ran them, and that a list
+carried forward was not read. The change checks now run first, list by list,
+and are still recorded after `delta_replay`.* Versions published before
 `merged_duplicates`, `additions`, `in_force`, `minimum_entities` and `type_mix`
 existed record only `rejections`, `removals` and `data_as_of`, and their
 `rejections` has no `excluded` or `previous_excluded`.
@@ -305,13 +343,13 @@ entries are a large share of a small list without being a sign of anything.
 | `in_force` | `listed` and `previous_listed`: how many entries are in force (`listed` in the manifest) in this version and in the version before, `max_share_basis_points`, the largest share of those in force it may lose at once, and `refuse_from`. Only for a list whose file keeps the entries it de-lists, so that it de-lists without removing anything. `previous_listed` is null when the version before's manifest has no `listed`. | `listed` is at least `refuse_from` below `previous_listed`, and below it by more than that share. |
 | `minimum_entities` | `entities`, the list's entries in this version, and `min_entities`, the fewest it may have. | `entities` is less than `min_entities`. |
 | `type_mix` | `entity_type`, the type whose share of the list moved most (the first in the order `entity_type` gives them under Entry when several moved as much), `share_basis_points` and `previous_share_basis_points`, its share of the list in this version and in the version before, rounded down, `max_shift_points`, how far any type's share may move, in percentage points, and `refuse_from`. The first three are null when the version before's manifest has no `entity_types`, or either version has no entries. | That type's share moved by more than `max_shift_points`, and some type gained or lost at least `refuse_from` entries. |
-| `data_as_of` | `data_as_of`, the publisher's date for this file, and `previous`, the date it is compared with: the last one read, which can be newer than the version before's when a daily check saw a re-dated file. Each is `YYYY-MM-DD` or null. | `data_as_of` is earlier than `previous`, or is null where `previous` was a full date. |
+| `data_as_of` | `data_as_of`, the publisher's date for this file, and `previous`, the date it is compared with: the list's `data_as_of` in the `latest.json` being replaced (see Freshness), which can be newer than the version before's when a daily check saw a re-dated file, and which a reading held back does not move. Each is `YYYY-MM-DD` or null. | `data_as_of` is earlier than `previous`, or is null where `previous` was a full date. |
 
 | `outcome` | Meaning |
 | --- | --- |
 | `passed` | The check found nothing to hold the list back for. |
 | `accepted` | The check would have held the list back, and a person checked the list and accepted it as it is (see Acceptances). |
-| `refused` | The check held the list back. No published version carries it: only the record a trial run builds, and does not publish, can. |
+| `refused` | The check held the list back. No record carries it, because a list held back is carried forward with the checks run on that reading left out (see Checks). This used to say that the record a trial run builds, and does not publish, can carry it; it no longer can. |
 
 Every number is an integer and the record names no time, version being
 published or person. So the same source files, checked against the same commit
@@ -344,9 +382,10 @@ the two hold as many records as its `rejections` in the manifest.
   Publisher references) is listed here too, since its entry is published under
   the first spelling.
 
-A list carried forward was not read, so its records are the ones the version
-before recorded for it, copied once that version's `data/validation.json` has
-matched its manifest. When the version before has no `validation` block, there
+A list carried forward, whether or not it was read that night (see Freshness),
+has the records the version before recorded for it, copied once that version's
+`data/validation.json` has matched its manifest. What a reading that was held
+back rejected is not recorded here. When the version before has no `validation` block, there
 is nothing to copy: a list carried forward has no records here, nor in any later
 version that carries it forward, until one rebuilds it. That is the case for a
 list carried forward since a version published before `validation` existed,
@@ -424,8 +463,10 @@ whole version. To verify:
 5. Refuse a file with no `.sig` beside it, unless you load a version published
    before signing began. Every version since 2026.09.29 is signed.
 
-`latest.json` is signed again every day, when `checked_at` moves. Versions published
-before signing began have no `.sig` files.
+`latest.json` is signed again every day, when `checked_at` moves, and also on a
+night that held a list back, when only the `checked_at` of the lists it read
+moves (see Freshness). Versions published before signing began have no `.sig`
+files.
 
 ## Consuming the dataset
 

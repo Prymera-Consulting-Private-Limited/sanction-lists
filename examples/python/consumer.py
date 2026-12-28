@@ -51,8 +51,10 @@ DEFAULT_SOURCE = "https://raw.githubusercontent.com/Prymera-Consulting-Private-L
 SCHEMA_VERSION = 1
 NORMALIZATION_VERSION = 1
 
-# The publisher reads every list every night, so checked_at should never be
-# much more than a day old.
+# The publisher sets out to read every list every night, so checked_at should
+# never be much more than a day old. It moves only on a night that read them
+# all, so a list held back for two days also makes this copy out of date; each
+# list's own checked_at says which (see SCHEMA.md, "Freshness").
 OUT_OF_DATE_AFTER_HOURS = 48
 
 VERSION = re.compile(r"^\d{4}\.\d{2}\.\d{2}(\.\d+)?$")

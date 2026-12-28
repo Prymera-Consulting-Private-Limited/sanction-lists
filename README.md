@@ -29,7 +29,7 @@ the entries on the UN list with a name containing "yazd".
 ```sh
 BASE=https://raw.githubusercontent.com/Prymera-Consulting-Private-Limited/sanction-lists
 
-# The current version, and when the lists were last read
+# The current version, and when every list was last read in one run
 curl -s $BASE/main/latest.json | jq '{version, tag, checked_at}'
 
 # Read the list at the version's tag, which never moves
@@ -215,28 +215,46 @@ Give `--trust` once for each row of the table under [Signatures](#signatures),
 as its key id and public key joined by a colon. Run `sync` every day after the
 nightly publish has landed (see below). `status` says which version you hold and
 how fresh each list is, and `sync --to=VERSION` goes back to an earlier version.
+`status` judges the `checked_at` at the top of `latest.json` against 48 hours, so
+once no night has read every list for that long it reports the whole copy out of
+date, even when only one list was held back, and does not say which; each list's
+own `checked_at` does (see below).
 
 ## How often it updates
 
-Every list is read every night. The run is scheduled for 22:00 UTC; GitHub
-usually starts it later, and its commit lands between midnight and 03:00 UTC.
+Every night the run sets out to download and read every list. It is scheduled
+for 22:00 UTC; GitHub usually starts it later, and its commit lands between
+midnight and 03:00 UTC.
 
 - A night on which any list changed publishes a new version.
 - A night on which nothing changed still records the check: `checked_at` in
   `latest.json` moves forward and the version stays the same. A quiet week can
   be told from a dataset nobody is maintaining.
+- A night that cannot download or read one list, or holds back its changes for a
+  person to check, still publishes the others. That list keeps the data last
+  published for it, and its own `checked_at` under `sources` stops moving. So
+  does `checked_at` at the top of `latest.json`, which moves only on a night that
+  read every list. The night's commit names the list held back and why. *This
+  used to be all or nothing: one list that failed held back every list that
+  night.*
 - A night whose run fails publishes nothing, and the "last checked" badge above
-  stops moving.
+  stops moving. A run fails when it can use no list at all, when a list it
+  holds back cannot be carried forward (`SCHEMA.md`, under Freshness, says
+  when), or when something goes wrong in the publishing itself.
 
 The "freshness check" badge comes from a check run here every day at 06:00 UTC
 (`.github/workflows/freshness.yml`). It fails when `latest.json` or the manifest
 is not signed with a key listed under [Signatures](#signatures), when
-`latest.json` does not name the manifest beside it, or when the lists were last
-read more than 24 hours earlier.
+`latest.json` does not name the manifest beside it, or when the `checked_at` at
+the top of `latest.json` is more than 24 hours old. That date moves only on a
+night that reads every list, so by this rule a night that holds one list back
+fails the check the next morning, though the other lists were published.
 
 `sources` in `latest.json` says, for each list, when it was last read, the
-publisher's own date for its file, and the version that last changed it.
-`SCHEMA.md`, under Freshness, says how to judge each list against your own clock.
+publisher's own date for its file, and the version that last changed it. A list
+held back keeps its earlier `checked_at` there, so each list's own `checked_at`
+shows which one is held back. `SCHEMA.md`, under Freshness, says how to
+judge each list against your own clock.
 
 ## Sources
 
